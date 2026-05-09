@@ -1,0 +1,112 @@
+<!-- ===== Topbar ===== -->
+<div class="topbar">
+  <span class="topbar-title">📅 Appointment Management</span>
+  <span class="topbar-badge">{{ appointments.length }} {{ showAll ? 'Total' : 'Today' }}</span>
+</div>
+
+<div class="page-content fade-in">
+
+  <!-- Alerts -->
+  <div class="alert alert-success" *ngIf="successMsg">✅ {{ successMsg }}</div>
+  <div class="alert alert-danger"  *ngIf="errorMsg">❌ {{ errorMsg }}</div>
+
+  <!-- ===== Book Appointment Form ===== -->
+  <div class="card section-gap">
+    <div class="card-header">
+      <h3>Book New Appointment</h3>
+    </div>
+    <div class="card-body">
+      <form #bookForm="ngForm" (ngSubmit)="onBook(bookForm)">
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label class="form-label">Select Patient *</label>
+            <select class="form-control" name="patientId"
+                    [(ngModel)]="form.patientId" required>
+              <option [value]="null">-- Select Patient --</option>
+              <option *ngFor="let p of patients" [value]="p.id">
+                {{ p.name }} ({{ p.phone }})
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Select Doctor *</label>
+            <select class="form-control" name="doctorId"
+                    [(ngModel)]="form.doctorId" required>
+              <option [value]="null">-- Select Doctor --</option>
+              <option *ngFor="let d of doctors" [value]="d.id">
+                {{ d.name }} — {{ d.specialization }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Date & Time *</label>
+            <input class="form-control" type="datetime-local" name="appointmentDate"
+                   [(ngModel)]="form.appointmentDate" required>
+          </div>
+
+        </div>
+
+        <div style="margin-top: 18px;">
+          <button class="btn btn-primary" type="submit"
+                  [disabled]="bookForm.invalid">
+            📅 Book Appointment
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Appointment List ===== -->
+  <div class="card">
+    <div class="card-header">
+      <h3>{{ showAll ? 'All Appointments' : "Today's Appointments" }}</h3>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-outline btn-sm" (click)="loadTodayAppointments()">
+          📆 Today
+        </button>
+        <button class="btn btn-outline btn-sm" (click)="loadAllAppointments()">
+          📋 All
+        </button>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <div *ngIf="loading" style="padding: 32px; text-align: center; color: #94a3b8;">
+        Loading...
+      </div>
+
+      <div class="empty-state" *ngIf="!loading && appointments.length === 0">
+        <div class="empty-icon">📅</div>
+        <p>No appointments found for {{ showAll ? 'all time' : 'today' }}.</p>
+      </div>
+
+      <table *ngIf="!loading && appointments.length > 0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Specialization</th>
+            <th>Date & Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of appointments; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td><strong>{{ a.patient.name }}</strong><br>
+              <small style="color:#94a3b8">{{ a.patient.phone }}</small></td>
+            <td>{{ a.doctor.name }}</td>
+            <td>{{ a.doctor.specialization }}</td>
+            <td>{{ a.appointmentDate | date:'dd MMM yyyy, HH:mm' }}</td>
+            <td><span [class]="getBadgeClass(a.status)">{{ a.status }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

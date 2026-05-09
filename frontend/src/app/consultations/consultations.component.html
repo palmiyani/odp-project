@@ -1,0 +1,138 @@
+<!-- ===== Topbar ===== -->
+<div class="topbar">
+  <span class="topbar-title">🩺 Consultation Summary</span>
+  <span class="topbar-badge">{{ consultations.length }} Records</span>
+</div>
+
+<div class="page-content fade-in">
+
+  <!-- Alerts -->
+  <div class="alert alert-success" *ngIf="successMsg">✅ {{ successMsg }}</div>
+  <div class="alert alert-danger"  *ngIf="errorMsg">❌ {{ errorMsg }}</div>
+
+  <!-- ===== Consultation Form ===== -->
+  <div class="card section-gap">
+    <div class="card-header">
+      <h3>Enter Consultation Details</h3>
+    </div>
+    <div class="card-body">
+      <form #consultForm="ngForm" (ngSubmit)="onSave(consultForm)">
+        <div class="form-grid">
+
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label class="form-label">Select Appointment (Scheduled) *</label>
+            <select class="form-control" name="appointmentId"
+                    [(ngModel)]="form.appointmentId" required>
+              <option [value]="null">-- Select Appointment --</option>
+              <option *ngFor="let a of appointments" [value]="a.id">
+                {{ a.patient.name }} → Dr. {{ a.doctor.name }}
+                ({{ a.appointmentDate | date:'dd MMM yyyy, HH:mm' }})
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Blood Pressure</label>
+            <input class="form-control" type="text" name="bloodPressure"
+                   [(ngModel)]="form.bloodPressure"
+                   placeholder="e.g. 120/80 mmHg">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Temperature (°C)</label>
+            <input class="form-control" type="number" name="temperature"
+                   [(ngModel)]="form.temperature" step="0.1"
+                   placeholder="e.g. 37.2">
+          </div>
+
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label class="form-label">Doctor's Notes</label>
+            <textarea class="form-control" name="notes"
+                      [(ngModel)]="form.notes"
+                      placeholder="Enter clinical observations, diagnosis, prescription..."></textarea>
+          </div>
+
+        </div>
+
+        <div style="margin-top: 18px;">
+          <button class="btn btn-primary" type="submit"
+                  [disabled]="consultForm.invalid">
+            💾 Save Consultation
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Consultations List ===== -->
+  <div class="card">
+    <div class="card-header">
+      <h3>Consultation Records</h3>
+      <!-- Filter by Patient -->
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <select class="form-control" style="min-width: 200px;"
+                [(ngModel)]="selectedPatientId"
+                (change)="filterByPatient()">
+          <option [value]="null">👤 All Patients</option>
+          <option *ngFor="let p of patients" [value]="p.id">{{ p.name }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <div *ngIf="loading" style="padding: 32px; text-align: center; color: #94a3b8;">
+        Loading...
+      </div>
+
+      <div class="empty-state" *ngIf="!loading && consultations.length === 0">
+        <div class="empty-icon">🩺</div>
+        <p>No consultations recorded yet.</p>
+      </div>
+
+      <table *ngIf="!loading && consultations.length > 0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Blood Pressure</th>
+            <th>Temp (°C)</th>
+            <th>Notes</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of consultations; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>
+              <strong>{{ c.appointment.patient.name }}</strong><br>
+              <small style="color:#94a3b8">{{ c.appointment.patient.phone }}</small>
+            </td>
+            <td>
+              {{ c.appointment.doctor.name }}<br>
+              <small style="color:#94a3b8">{{ c.appointment.doctor.specialization }}</small>
+            </td>
+            <td>{{ c.bloodPressure || '—' }}</td>
+            <td>{{ c.temperature != null ? c.temperature + ' °C' : '—' }}</td>
+            <td style="max-width: 220px; white-space: pre-wrap; word-break: break-word;">
+              {{ c.notes || '—' }}
+            </td>
+            <td><span [class]="getBadgeClass(c.status)">{{ c.status }}</span></td>
+            <td>
+              <button class="btn btn-success btn-sm"
+                      *ngIf="c.status !== 'COMPLETED'"
+                      (click)="onMarkComplete(c.id!)">
+                ✅ Complete
+              </button>
+              <span *ngIf="c.status === 'COMPLETED'" style="color:#16a34a; font-size:12px;">
+                ✔ Done
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

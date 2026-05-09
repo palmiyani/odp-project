@@ -1,0 +1,113 @@
+<!-- ===== Topbar ===== -->
+<div class="topbar">
+  <span class="topbar-title">🧑‍⚕️ Patient Management</span>
+  <span class="topbar-badge">{{ patients.length }} Patients</span>
+</div>
+
+<div class="page-content fade-in">
+
+  <!-- Alerts -->
+  <div class="alert alert-success" *ngIf="successMsg">✅ {{ successMsg }}</div>
+  <div class="alert alert-danger"  *ngIf="errorMsg">❌ {{ errorMsg }}</div>
+
+  <!-- ===== Register Form ===== -->
+  <div class="card section-gap">
+    <div class="card-header">
+      <h3>Register New Patient</h3>
+    </div>
+    <div class="card-body">
+      <form #patientForm="ngForm" (ngSubmit)="onRegister(patientForm)">
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input class="form-control" type="text" name="name"
+                   [(ngModel)]="newPatient.name" required
+                   placeholder="e.g. Ravi Kumar">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Gender *</label>
+            <select class="form-control" name="gender"
+                    [(ngModel)]="newPatient.gender" required>
+              <option value="">-- Select --</option>
+              <option *ngFor="let g of genderOptions" [value]="g">{{ g }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Age *</label>
+            <input class="form-control" type="number" name="age"
+                   [(ngModel)]="newPatient.age" required min="1" max="150"
+                   placeholder="e.g. 35">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Phone Number *</label>
+            <input class="form-control" type="tel" name="phone"
+                   [(ngModel)]="newPatient.phone" required
+                   placeholder="e.g. 9876543210">
+          </div>
+
+        </div>
+
+        <div style="margin-top: 18px;">
+          <button class="btn btn-primary" type="submit"
+                  [disabled]="patientForm.invalid">
+            ➕ Register Patient
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Patient List ===== -->
+  <div class="card">
+    <div class="card-header">
+      <h3>Patient List</h3>
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input class="form-control" type="text"
+               [(ngModel)]="searchQuery"
+               (input)="onSearch()"
+               placeholder="Search by name or phone...">
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <div *ngIf="loading" style="padding: 32px; text-align: center; color: #94a3b8;">
+        Loading...
+      </div>
+
+      <div class="empty-state" *ngIf="!loading && patients.length === 0">
+        <div class="empty-icon">🧑‍⚕️</div>
+        <p>No patients found.</p>
+      </div>
+
+      <table *ngIf="!loading && patients.length > 0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Age</th>
+            <th>Phone</th>
+            <th>Registered</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of patients; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td><strong>{{ p.name }}</strong></td>
+            <td>{{ p.gender }}</td>
+            <td>{{ p.age }}</td>
+            <td>{{ p.phone }}</td>
+            <td>{{ p.createdAt | date:'dd MMM yyyy, HH:mm' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

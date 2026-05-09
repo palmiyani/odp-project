@@ -1,0 +1,32 @@
+<div class="layout">
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <h2>🏥 OPD Module</h2>
+      <span>Outpatient Department</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main Menu</div>
+
+      <a *ngFor="let item of navItems"
+         [routerLink]="item.path"
+         class="nav-item"
+         [class.active]="isActive(item.path)">
+        <span class="icon">{{ item.icon }}</span>
+        {{ item.label }}
+      </a>
+    </nav>
+
+    <div style="padding: 16px; border-top: 1px solid rgba(255,255,255,0.08);">
+      <div style="font-size: 11px; color: #475569; text-align: center;">
+        OPD v1.0 · Demo Ready
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== Main Content ===== -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

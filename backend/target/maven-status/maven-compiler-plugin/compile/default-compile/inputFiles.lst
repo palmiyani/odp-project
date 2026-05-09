@@ -1,0 +1,16 @@
+D:\java-interview\Project-1\backend\src\main\java\com\opd\repository\AppointmentRepository.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\resource\AppointmentResource.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\service\PatientService.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\service\ConsultationService.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\config\CorsConfig.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\repository\DoctorRepository.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\model\Doctor.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\resource\PatientResource.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\repository\PatientRepository.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\model\Appointment.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\model\Consultation.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\model\Patient.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\OpdApplication.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\resource\ConsultationResource.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\service\AppointmentService.java
+D:\java-interview\Project-1\backend\src\main\java\com\opd\repository\ConsultationRepository.java
